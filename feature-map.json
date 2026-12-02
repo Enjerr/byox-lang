@@ -1,0 +1,17 @@
+{
+  "repo": "byox-lang",
+  "purpose": "Build-Your-Own-Language: Lexer, Pratt AST parser, closure interpreter, and static AST guardrail linter",
+  "verificationCommand": "node scripts/run-guardrails.ts && node --test tests/*.test.ts",
+  "uiRoutes": [
+    { "path": "/", "description": "Language & AST Linter Playground", "selectors": ["#code-editor", "#eval-btn", "#lint-output"] },
+    { "path": "/api/eval", "description": "Evaluate BYOX-Lang source code", "selectors": [] },
+    { "path": "/api/ast", "description": "Inspect parsed AST JSON", "selectors": [] },
+    { "path": "/api/lint", "description": "Run static AST guardrail linter", "selectors": [] }
+  ],
+  "features": [
+    { "id": "lang-lexer", "name": "Lexer with Optional Comment Token Capture", "module": "src/core/lexer.ts", "entrypoint": "tokenizeByox", "tests": "tests/core.test.ts" },
+    { "id": "lang-parser", "name": "Pratt Expression & Statement Parser", "module": "src/core/parser.ts", "entrypoint": "parseByox", "tests": "tests/core.test.ts" },
+    { "id": "lang-interpreter", "name": "Lexical Closure & Array Interpreter", "module": "src/core/interpreter.ts", "entrypoint": "evaluateByox", "tests": "tests/core.test.ts" },
+    { "id": "lang-linter", "name": "Static AST Guardrail Linter", "module": "src/core/linter.ts", "entrypoint": "lintByoxSource", "tests": "tests/linter.test.ts" }
+  ]
+}
